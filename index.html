@@ -5,39 +5,39 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Notes. — 一些笔记</title>
-<link href="data:," rel="icon"/>
-<link href="style.css" rel="stylesheet"/>
+<title>FisH. — 一些笔记</title>
+<link href="static/img/favicon.png" rel="icon"/>
+<link href="static/css/style.css" rel="stylesheet"/>
 <script>
     /* 同一次会话里已经进过站，就不再显示入场遮罩（避免翻页时闪一下） */
     document.documentElement.classList.add('js');
     try {
-      if (sessionStorage.getItem('notes-entered') === '1') {
+      if (sessionStorage.getItem('fish-entered') === '1') {
         document.documentElement.classList.add('has-entered');
       }
     } catch (e) {}
   </script>
 
 
-<script defer="" src="site.js"></script>
+<script defer="" src="static/js/site.js"></script>
 </head>
 <body class="has-splash">
 <!-- 背景层：三张插画轮换 + 高斯模糊 -->
 <div aria-hidden="true" class="backdrop">
-<div class="backdrop__img" style="background-image:var(--tone-sky)"></div>
-<div class="backdrop__img" style="background-image:var(--tone-rose)"></div>
-<div class="backdrop__img" style="background-image:var(--tone-mint)"></div>
+<div class="backdrop__img" style="background-image:url('static/img/bg/snowglobe.jpg')"></div>
+<div class="backdrop__img" style="background-image:url('static/img/bg/reading.jpg')"></div>
+<div class="backdrop__img" style="background-image:url('static/img/bg/lineart.jpg')"></div>
 </div>
 <div aria-hidden="true" class="backdrop-veil"></div>
 <div class="splash" id="splash">
-<div class="splash__bg" style="background-image:var(--tone-sky)"></div>
+<div class="splash__bg" style="background-image:url('static/img/bg/snowglobe.jpg')"></div>
 <div aria-hidden="true" class="splash__veil"></div>
-<button aria-label="进入博客" class="splash__enter" id="enter" type="button">
+<button aria-label="点击头像进入 FisH 的博客" class="splash__enter" id="enter" type="button">
 <span aria-hidden="true" class="splash__ring splash__ring--out"></span>
 <span aria-hidden="true" class="splash__ring"></span>
-<span aria-hidden="true" class="art splash__avatar" style="background-image:var(--tone-avatar)"></span>
+<img alt="FisH" class="splash__avatar" height="128" src="static/img/avatar.jpg" width="128"/>
 </button>
-<p class="splash__wordmark">Notes.</p>
+<p class="splash__wordmark">FisH.</p>
 <p class="splash__hint">点 击 头 像 进 入</p>
 </div>
 <div id="page">
@@ -45,19 +45,19 @@
 <header class="masthead masthead--tall" id="top">
 <!-- 头图 -->
 <div class="masthead__deck">
-<div class="masthead__photo" data-parallax="" style="background-image:var(--tone-sky)"></div>
+<div class="masthead__photo" data-parallax="" style="background-image:url('static/img/bg/sky.jpg')"></div>
 <div aria-hidden="true" class="masthead__scrim"></div>
-<div aria-hidden="true" class="rain-stage" data-tag-rain="">
+<div aria-hidden="true" class="rain-stage" data-sticker-src="static/img/fun/naiwa.gif" data-tag-rain="">
 <canvas class="rain-canvas"></canvas>
-<script id="rain-keywords-data" type="application/json">["Python", "Django", "SQLite", "HTML", "CSS", "JavaScript", "\u8bbe\u8ba1", "\u9605\u8bfb"]</script>
+<script id="rain-keywords-data" type="application/json">["\u5d29\u574f\uff1a\u661f\u7a79\u94c1\u9053", "\u4e09\u89d2\u6d32\u884c\u52a8", "Math", "\u4eba\u5de5\u667a\u80fd", "\u81ea\u7136\u8bed\u8a00\u5904\u7406", "Python", "Minecraft", "\u6211\u7684\u4e16\u754c", "\u521b\u4f5c", "\u6570\u5b66\u5efa\u6a21", "\u91cd\u8fd4\u672a\u6765\uff1a1999", "\u52a8\u753b\u7247", "\u4e8c\u6b21\u5143", "\u8bed\u97f3\u5904\u7406", "\u6df1\u5ea6\u5b66\u4e60", "\u673a\u5668\u5b66\u4e60", "\u8fd0\u7b79\u5b66", "UP\u4e3b", "\u89c2\u4f17", "\u73a9\u5bb6", "\u997f", "\u54b8\u9c7c", "\u54b8\u9c7cSaltyFish\u5de5\u4f5c\u5ba4", "FisH", "\u5927\u6d77", "\u81ea\u7531", "\u767d\u8272", "\u6e38\u620f", "\u521b\u4e16\u7eaa", "\u4e0d\u559c\u6b22\u7f16\u7a0b", "\u61d2"]</script>
 </div>
 <nav class="wrap masthead__nav">
-<a class="wordmark" href="index.html">Notes<span class="dot-accent">.</span></a>
+<a class="wordmark" href="index.html">FisH<span class="dot-accent">.</span></a>
 <div class="site-nav">
 <a href="index.html#blog">文章</a>
 <a href="about.html">关于我</a>
 <a href="works.html">作品</a>
-
+<a href="https://github.com/SwordClanXiaoYu/Python-Project3-BlogWeb" rel="noopener noreferrer" target="_blank">源码</a>
 </div>
 </nav>
 <!-- 底部云层：几层半透明波浪叠在图与正文之间 -->
@@ -76,12 +76,15 @@
 <!-- 头像骑在分割线正中 -->
 <div class="wrap masthead__body">
 <div class="identity">
-<a aria-label="回到首页" class="avatar" href="index.html" title="回到首页">
-<span aria-hidden="true" class="art" style="background-image:var(--tone-avatar)"></span>
+<a class="avatar" href="index.html" title="回到首页">
+<img alt="FisH 的头像" height="240" src="static/img/avatar.jpg" width="240"/>
 </a>
 <div class="identity__text">
-<p class="idname">Notes</p>
-<p class="idrole">静态演示</p>
+<p class="idname">FisH</p>
+<p class="idrole">
+<span aria-hidden="true" class="dots"><i></i><i></i><i></i><i></i></span>
+            广东 · 深圳
+          </p>
 </div>
 </div>
 <div class="hero">
@@ -91,20 +94,26 @@
 <span class="term__file" id="term-file">main.cpp</span>
 </div>
 <div class="term__body">
-<p class="term__path">~/notes</p>
+<p class="term__path">~/FisH/profile</p>
 <pre class="term__code"><code id="code"></code><span aria-hidden="true" class="term__caret"></span></pre>
 </div>
 <div class="term__actions">
-<a class="term__btn term__btn--read" href="#blog">阅读文章</a>
-<a class="term__btn term__btn--work" href="#works">浏览作品</a>
+<a class="term__btn term__btn--gh" href="https://github.com/SwordClanXiaoYu" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg>
+        GitHub
+      </a>
+<a class="term__btn term__btn--bili" href="https://space.bilibili.com/413741576" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M17.813 4.653h.854c1.51.054 2.769.578 3.773 1.574 1.004.995 1.524 2.249 1.56 3.76v7.36c-.036 1.51-.556 2.769-1.56 3.773s-2.262 1.524-3.773 1.56H5.333c-1.51-.036-2.769-.556-3.773-1.56S.036 18.858 0 17.347v-7.36c.036-1.511.556-2.765 1.56-3.76 1.004-.996 2.262-1.52 3.773-1.574h.774l-1.174-1.12a1.234 1.234 0 0 1-.373-.906c0-.356.124-.658.373-.907l.027-.027c.267-.249.573-.373.92-.373.347 0 .653.124.92.373L9.653 4.44c.071.071.134.142.187.213h4.267a.836.836 0 0 1 .16-.213l2.853-2.747c.267-.249.573-.373.92-.373.347 0 .662.151.929.4.267.249.391.551.391.907 0 .355-.124.657-.373.906zM5.333 7.24c-.746.018-1.373.276-1.88.773-.506.498-.769 1.13-.786 1.894v7.52c.017.764.28 1.395.786 1.893.507.498 1.134.756 1.88.773h13.334c.746-.017 1.373-.275 1.88-.773.506-.498.769-1.129.786-1.893v-7.52c-.017-.765-.28-1.396-.786-1.894-.507-.497-1.134-.755-1.88-.773zM8 11.107c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c0-.373.129-.689.386-.947.258-.257.574-.386.947-.386zm8 0c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c.017-.391.15-.711.4-.96.249-.249.56-.373.933-.373Z"></path></svg>
+        Bilibili
+      </a>
 </div>
 </div>
 <div class="hero__text">
-<h1 aria-label="从一篇笔记开始，把想法写下来。" class="display">
-<span class="display__lead">从一篇笔记开始，</span>
-<span aria-hidden="true" class="display__hit" data-title-scramble="">把想法写下来。</span>
+<h1 aria-label="人间本不该，令我这么欣喜的，但是你来了." class="display">
+<span class="display__lead">人间本不该，令我这么欣喜的，</span>
+<span aria-hidden="true" class="display__hit" data-title-scramble="">但是你来了.</span>
 </h1>
-<p class="lede">这里收录编程笔记、项目记录和实践中遇到的问题。</p>
+<p class="lede">我是 FisH，现居广东深圳，就读人工智能方向。最喜欢的蔬菜是马铃薯，不太能吃辣。</p>
 </div>
 </div>
 </div>
@@ -117,7 +126,7 @@
 <nav aria-label="目录" class="panels">
 <a class="panel panel--tall panel--home" href="#top">
 <span class="panel__frame">
-<span class="panel__art" style="background-image:var(--tone-sky)"></span>
+<span class="panel__art" style="background-image:url('static/img/manga/m1.jpg')"></span>
 </span>
 <span class="panel__tag">
 <span class="panel__num">01</span>
@@ -126,7 +135,7 @@
 </a>
 <a class="panel panel--blog" href="#blog">
 <span class="panel__frame">
-<span class="panel__art" style="background-image:var(--tone-rose)"></span>
+<span class="panel__art" style="background-image:url('static/img/manga/m3.jpg')"></span>
 </span>
 <span class="panel__tag">
 <span class="panel__num">02</span>
@@ -135,7 +144,7 @@
 </a>
 <a class="panel panel--me" href="#me">
 <span class="panel__frame">
-<span class="panel__art" style="background-image:var(--tone-mint)"></span>
+<span class="panel__art" style="background-image:url('static/img/manga/m4.jpg')"></span>
 </span>
 <span class="panel__tag">
 <span class="panel__num">03</span>
@@ -144,7 +153,7 @@
 </a>
 <a class="panel panel--like" href="#like">
 <span class="panel__frame">
-<span class="panel__art" style="background-image:var(--tone-sand)"></span>
+<span class="panel__art" style="background-image:url('static/img/manga/m5.jpg')"></span>
 </span>
 <span class="panel__tag">
 <span class="panel__num">04</span>
@@ -153,7 +162,7 @@
 </a>
 <a class="panel panel--works" href="#works">
 <span class="panel__frame">
-<span class="panel__art" style="background-image:var(--tone-sky)"></span>
+<span class="panel__art" style="background-image:url('static/img/manga/m2.jpg')"></span>
 </span>
 <span class="panel__tag">
 <span class="panel__num">05</span>
@@ -170,32 +179,42 @@
 <div class="sec__head">
 <span class="sec__num">02</span>
 <h2>文章</h2>
-<span class="sec__aside">2 篇</span>
+<span aria-live="polite" class="sec__aside">1 篇</span>
 </div>
-
-<a class="post-feature entry-card" href="post-2.html">
-<span class="post-feature__thumb" style="background-image:var(--tone-rose)"></span>
+<form action="#blog" aria-label="搜索文章" class="post-filters" method="get" role="search">
+<div class="post-filters__query">
+<label aria-hidden="true" class="post-filters__magnifier" for="post-search">
+<svg viewbox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"></circle><path d="m15 15 4 4"></path></svg>
+</label>
+<input aria-label="关键词" id="post-search" maxlength="100" name="q" placeholder="搜索文章" type="search" value=""/>
+</div>
+<div class="post-filters__category">
+<select aria-label="分类" id="post-category" name="category">
+<option value="">全部分类</option>
+<option value="dev">开发</option>
+<option value="study">学习</option>
+<option value="essay">随笔</option>
+<option value="work">作品</option>
+</select>
+<svg aria-hidden="true" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg>
+</div>
+<button aria-label="搜索" class="btn post-filters__submit" type="submit">
+<span>搜索</span>
+<svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"></circle><path d="m15 15 4 4"></path></svg>
+</button>
+</form><button class="btn-quiet" hidden="" id="clear-filter" type="reset">清除筛选</button>
+<a class="post-feature entry-card" data-category="study" href="post-1.html">
+<span class="post-feature__thumb" style="background-image:url('static/img/post-feature.jpg')"></span>
 <div class="post-feature__meta">
-<time datetime="2026-12-13T17:27:14.314593+08:00">2026.12.13</time>
+<time datetime="2026-12-10T09:30:00+08:00">2026.12.10</time>
 <span>·</span>
-<span>Notes</span>
+<span>FisH</span>
+<span class="article-category">学习</span>
 </div>
-<h3 class="post-feature__title">换一张头图，不必改模板</h3>
-<p class="post-feature__text">以前换头图要找到模板里的图片路径。现在从“编辑首页”进入“站点图片”，点开“页面头图”，就能上传新图。先把画面里的人物或物体拖到合适的位置，再保存裁剪结果，首页和子页面都会换图。
-
-上传...</p>
+<h3 class="post-feature__title">第一次用 Django 搭一个博客</h3>
+<p class="post-feature__text">我的超级无敌炫酷的个人博客来袭，这是我人生中第一个博客啊。</p>
 </a>
-<a class="post-card entry-card" href="post-1.html">
-<span class="post-card__body">
-<span class="post-card__meta">
-<time datetime="2026-12-13T17:27:14.313583+08:00">2026.12.13</time>
-<span>Notes</span>
-</span>
-<span class="post-card__title">改一次标题，为什么不会多出一篇文章</span>
-<span class="post-card__excerpt">第一次试写文章时，我用最简单的办法检查编辑功能：改完标题，看看浏览器里的文章地址变不变。如果改完地址变了，列表里又多出一行，多半把“更新”写成了“新增...</span>
-</span>
-</a>
-</section>
+<p class="empty" hidden="" id="empty-results">没有符合条件的文章。</p><script id="post-index" type="application/json">{"post-1.html": "前端设计借鉴了 Yuimi-chaya/Yuimi-chaya.github.io，感谢原作者分享这么棒的作品。整个博客是在 Workbuddy + DeepSeek 4.1 Flash / Hunyuan 4 Preview 以及 Codex + ChatGPT 6.2 Sol 的协助下完成的，我主要负责出灵感和提需求——感谢各位“AI 大人”的付出！\r\n\r\n这个博客基于 Django 和 SQLite 搭建。首页用漫画分格作为目录，点击不同分格就能跳转到「文章」「关于我」「喜好」或「作品」。文章列表按发布时间倒序排列，访客无需登录也能直接点进卡片阅读全文。页面左下角有一张唱片，点击即可播放或暂停；点开旁边的声波按钮，还能呼出切歌和调节音量的面板。\r\n\r\n每篇文章都有独立编号，详情页的 URL 也对应这个编号。发布文章时，系统会自动把当前登录账号记录为作者。修改标题或正文直接在原记录上更新，文章链接和首次发布时间保持不变。编辑请求会先校验作者身份再处理表单，即便知道别人的编辑页地址也无法越权修改，不过原文依然可以正常浏览。\r\n\r\n头像、头图和卡片配图都可以在「编辑首页 → 站点图片」中更换，该入口仅对超级管理员开放。选好图片后支持先预览裁剪效果，保存时只保留裁剪后的 JPEG，不会覆盖内置图片；如果想换回默认图，直接点「恢复内置图」即可，无需重新上传。"}</script></section>
 <!-- ===== 03 ME ===== -->
 <section class="sec reveal" id="me">
 <div class="sec__head">
@@ -203,7 +222,13 @@
 <h2>关于我</h2>
 </div>
 <a aria-label="查看完整介绍" class="card me-text entry-card" href="about.html">
-<p class="home-copy">这个博客用 Django 搭建，文章按发布时间排列。打开任意标题即可阅读全文。</p>
+<p class="home-copy">你可以叫我 FisH，广东人，目前在深圳念书，喜欢应用数学和人工智能，感兴趣的方向是AI伴侣、长记忆、自然语言处理和语音处理，现在还在努力学习中，梦想真正做出一个能够理解人类情感且拥有超长记忆的人工智能。
+
+喜欢吃马铃薯，酸辣土豆丝或者炖煮马铃薯都可以，也喜欢吃凉拌，其他蔬菜比如秋葵和茄子；荤的话不太腻的都爱吃。哎呀说得我都饿了。嗯，是啊该吃什么。
+
+喜欢有趣的故事，比如游戏剧情、小说和动画片，我的梦想就是自己创造一个架空世界并且用动画或游戏的形式实现，希望未来有机会吧。
+
+不善于社交，然后说话比较直白。不喜欢太热闹的地方，但是也是想要多点朋友的。其实我是一个喜欢胡思乱想的人，也很容易因此焦虑，我对抗虚无的方法就是让自己忙起来，还有玩。</p>
 </a>
 </section>
 <!-- ===== 04 LIKE ===== -->
@@ -214,47 +239,47 @@
 </div>
 <div class="like-list">
 <article class="like-feature">
-<span class="like-feature__thumb" style="background-image:var(--tone-sky)"></span>
+<span class="like-feature__thumb" style="background-image:url('static/img/manga/n2.jpg')"></span>
 <div class="like-card__head">
 <span class="like-card__dot" style="--accent:#4285f4"></span>
-<h3>阅读</h3>
+<h3>探险</h3>
 </div>
-<p class="home-copy">收集读书时留下的问题。</p>
+<p class="home-copy">吃东西，欣赏作品，还有旅行。当然我感觉我是喜欢旅行的，但很少有这样的机会，有时候又有点怯于旅行。有个梦想就是能去很多遥远的地方。</p>
 <div class="tags">
-<span class="tag">随笔</span><span class="tag">书摘</span>
+<span class="tag">吃东西</span><span class="tag">欣赏作品</span><span class="tag">旅行</span>
 </div>
 </article>
 <article class="like-feature">
-<span class="like-feature__thumb" style="background-image:var(--tone-rose)"></span>
+<span class="like-feature__thumb" style="background-image:url('static/img/manga/n1.jpg')"></span>
 <div class="like-card__head">
 <span class="like-card__dot" style="--accent:#ea4335"></span>
-<h3>编程</h3>
+<h3>游戏</h3>
 </div>
-<p class="home-copy">记录从复现问题到修复的过程。</p>
+<p class="home-copy">更倾向于以情节、人物塑造和世界观为主的游戏，特别喜欢群像啊。</p>
 <div class="tags">
-<span class="tag">Python</span><span class="tag">Django</span>
+<span class="tag">崩坏：星穹铁道</span><span class="tag">三角洲行动</span><span class="tag">重返未来 1999</span><span class="tag">我的世界</span>
 </div>
 </article>
 <article class="like-feature">
-<span class="like-feature__thumb" style="background-image:var(--tone-sand)"></span>
+<span class="like-feature__thumb" style="background-image:url('static/img/manga/n4.jpg')"></span>
 <div class="like-card__head">
 <span class="like-card__dot" style="--accent:#fbbc05"></span>
-<h3>设计</h3>
+<h3>动画</h3>
 </div>
-<p class="home-copy">观察字体和间距怎样影响阅读。</p>
+<p class="home-copy">我说过我喜欢有故事性的东西，动画当然是其中一个。我也有过和同好们一起创作的经验，写剧本啊，建模，k 帧，最后是视频后期，现在时间越来越少了，希望未来有时间能重拾这个喜好吧。</p>
 <div class="tags">
-<span class="tag">排版</span><span class="tag">配色</span>
+<span class="tag">动画片</span><span class="tag">动漫</span><span class="tag">剧本</span>
 </div>
 </article>
 <article class="like-feature">
-<span class="like-feature__thumb" style="background-image:var(--tone-mint)"></span>
+<span class="like-feature__thumb" style="background-image:url('static/img/manga/n3.jpg')"></span>
 <div class="like-card__head">
 <span class="like-card__dot" style="--accent:#34a853"></span>
-<h3>实验</h3>
+<h3>数学</h3>
 </div>
-<p class="home-copy">用小例子验证一个想法。</p>
+<p class="home-copy">特别是数据科学和统计学啊，在这个看起来走向混乱的世界，能够用理性的方法去探索背后的秩序，这能给我带来一些愉悦感。</p>
 <div class="tags">
-<span class="tag">数据</span><span class="tag">测试</span>
+<span class="tag">统计学</span><span class="tag">数据科学</span><span class="tag">人工智能</span>
 </div>
 </article>
 </div>
@@ -272,31 +297,73 @@
 </div>
 <div aria-labelledby="fav-title" class="carousel" data-rail-viewport="" id="fav-carousel" role="region" tabindex="0">
 <article class="carousel-card" data-rail-step="">
-<span aria-hidden="true" class="art" style="background-image:var(--tone-sky)"></span>
+<img alt="" loading="lazy" src="static/img/works/01-star-rail.jpg"/>
 <div class="carousel-card__body">
 <span class="carousel-card__no">01</span>
-<h4>晴空</h4>
+<h4>崩坏：星穹铁道</h4>
 </div>
 </article>
 <article class="carousel-card" data-rail-step="">
-<span aria-hidden="true" class="art" style="background-image:var(--tone-rose)"></span>
+<img alt="" loading="lazy" src="static/img/works/02-reverse1999.jpg"/>
 <div class="carousel-card__body">
 <span class="carousel-card__no">02</span>
-<h4>暮色</h4>
+<h4>重返未来 1999</h4>
 </div>
 </article>
 <article class="carousel-card" data-rail-step="">
-<span aria-hidden="true" class="art" style="background-image:var(--tone-sand)"></span>
+<img alt="" loading="lazy" src="static/img/works/03-mortal-journey.jpg"/>
 <div class="carousel-card__body">
 <span class="carousel-card__no">03</span>
-<h4>沙丘</h4>
+<h4>凡人修仙传</h4>
 </div>
 </article>
 <article class="carousel-card" data-rail-step="">
-<span aria-hidden="true" class="art" style="background-image:var(--tone-mint)"></span>
+<img alt="" loading="lazy" src="static/img/works/04-makeine.jpg"/>
 <div class="carousel-card__body">
 <span class="carousel-card__no">04</span>
-<h4>雨后</h4>
+<h4>败犬女主太多了</h4>
+</div>
+</article>
+<article class="carousel-card" data-rail-step="">
+<img alt="" loading="lazy" src="static/img/works/05-fragrant-flower.jpg"/>
+<div class="carousel-card__body">
+<span class="carousel-card__no">05</span>
+<h4>薰香花朵凛然绽放</h4>
+</div>
+</article>
+<article class="carousel-card" data-rail-step="">
+<img alt="" loading="lazy" src="static/img/works/06-frieren.jpg"/>
+<div class="carousel-card__body">
+<span class="carousel-card__no">06</span>
+<h4>葬送的芙莉莲</h4>
+</div>
+</article>
+<article class="carousel-card" data-rail-step="">
+<img alt="" loading="lazy" src="static/img/works/07-nisekoi.jpg"/>
+<div class="carousel-card__body">
+<span class="carousel-card__no">07</span>
+<h4>伪恋</h4>
+</div>
+</article>
+<article class="carousel-card" data-rail-step="">
+<img alt="" loading="lazy" src="static/img/works/08-white-saint.jpg"/>
+<div class="carousel-card__body">
+<span class="carousel-card__no">08</span>
+<h4>白圣女与黑牧师</h4>
+</div>
+</article>
+<article class="carousel-card" data-rail-step="">
+<img alt="" loading="lazy" src="static/img/works/09-fish.jpg"/>
+<div class="carousel-card__body">
+<span class="carousel-card__no">09</span>
+<h4>鱼不存在</h4>
+</div>
+</article>
+<article class="carousel-card" data-rail-step="">
+<img alt="" loading="lazy" src="static/img/works/10-plague.jpg"/>
+<div class="carousel-card__body">
+<span class="carousel-card__no">10</span>
+<h4>鼠疫</h4>
 </div>
 </article>
 </div>
@@ -309,20 +376,20 @@
 <h2>作品</h2>
 </div>
 <a aria-label="查看全部作品" class="card entry-card" href="works.html">
-<p class="sec__lead home-copy">两个小项目，分别记录文章管理和图片处理的实现。</p>
+<p class="sec__lead home-copy">阿巴阿巴</p>
 <div class="work-list">
 <div class="work-preview__row">
 <span class="work__no">W.01</span>
 <div>
-<h3>文章管理</h3>
-<p class="home-copy">搜索文章、筛选分类，管理自己的文章。</p>
+<h3>个人博客</h3>
+<p class="home-copy">阿巴阿巴</p>
 </div>
 </div>
 <div class="work-preview__row">
 <span class="work__no">W.02</span>
 <div>
-<h3>图片裁剪</h3>
-<p class="home-copy">预览构图，按页面所需的比例保存图片。</p>
+<h3>阿巴阿巴</h3>
+<p class="home-copy">阿巴阿巴</p>
 </div>
 </div>
 </div>
@@ -334,21 +401,21 @@
 <div class="wrap">
 <div class="footer-top">
 <div class="footer-brand">
-<span class="footer-brand__mark">Notes<span>.</span></span>
-<p>静态展示版 · 示例文章</p>
+<span class="footer-brand__mark">FisH<span>.</span></span>
+<p>欢迎来到我的博客！</p>
 <dl aria-label="博客统计" class="footer-stats">
 <div>
 <dt>文章数</dt>
-<dd>2</dd>
+<dd>1</dd>
 </div>
 <div>
 <dt>正文字符</dt>
-<dd>466</dd>
+<dd>586</dd>
 </div>
 <div>
 <dt>最近发布</dt>
 <dd>
-<time datetime="2026-12-13">2026.12.13</time>
+<time datetime="2026-12-10">2026.12.10</time>
 </dd>
 </div>
 </dl>
@@ -365,20 +432,73 @@
 </ul>
 </div>
 <div class="footer-col">
-<h4>阅读</h4>
+<h4>外面</h4>
 <ul>
-<li><a href="index.html#blog">文章列表</a></li>
-<li><a href="index.html#works">项目预览</a></li>
+<li>
+<a href="https://github.com/SwordClanXiaoYu" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg>
+                  GitHub
+                </a>
+</li>
+<li>
+<a href="https://space.bilibili.com/413741576" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M17.813 4.653h.854c1.51.054 2.769.578 3.773 1.574 1.004.995 1.524 2.249 1.56 3.76v7.36c-.036 1.51-.556 2.769-1.56 3.773s-2.262 1.524-3.773 1.56H5.333c-1.51-.036-2.769-.556-3.773-1.56S.036 18.858 0 17.347v-7.36c.036-1.511.556-2.765 1.56-3.76 1.004-.996 2.262-1.52 3.773-1.574h.774l-1.174-1.12a1.234 1.234 0 0 1-.373-.906c0-.356.124-.658.373-.907l.027-.027c.267-.249.573-.373.92-.373.347 0 .653.124.92.373L9.653 4.44c.071.071.134.142.187.213h4.267a.836.836 0 0 1 .16-.213l2.853-2.747c.267-.249.573-.373.92-.373.347 0 .662.151.929.4.267.249.391.551.391.907 0 .355-.124.657-.373.906zM5.333 7.24c-.746.018-1.373.276-1.88.773-.506.498-.769 1.13-.786 1.894v7.52c.017.764.28 1.395.786 1.893.507.498 1.134.756 1.88.773h13.334c.746-.017 1.373-.275 1.88-.773.506-.498.769-1.129.786-1.893v-7.52c-.017-.765-.28-1.396-.786-1.894-.507-.497-1.134-.755-1.88-.773zM8 11.107c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c0-.373.129-.689.386-.947.258-.257.574-.386.947-.386zm8 0c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c.017-.391.15-.711.4-.96.249-.249.56-.373.933-.373Z"></path></svg>
+                  Bilibili
+                </a>
+</li>
+<li>
+<a href="about.html">关于我 ↗</a>
+</li>
 </ul>
 </div>
 </div>
 </div>
-<div class="footer-bottom">
-<span><span aria-hidden="true" class="dots"><i></i><i></i><i></i><i></i></span>© 2026 Notes</span>
-<span>Django · SQLite</span>
+<div class="credits"><span>部分前端代码与设计灵感参考 <a href="https://github.com/Yuimi-chaya/Yuimi-chaya.github.io" rel="noopener noreferrer" target="_blank">Yuimi-chaya ↗</a></span><span><a href="https://github.com/SwordClanXiaoYu/Python-Project3-BlogWeb" rel="noopener noreferrer" target="_blank">Django 源码 ↗</a> · <a href="https://github.com/SwordClanXiaoYu/SwordClanXiaoYu.github.io" rel="noopener noreferrer" target="_blank">本站仓库 ↗</a></span></div><div class="footer-bottom">
+<span><span aria-hidden="true" class="dots"><i></i><i></i><i></i><i></i></span>© 2026 FisH · 广东深圳</span>
+<span>Python 程序设计 · 项目三</span>
 </div>
 </div>
 </footer>
 </div>
+<!-- 播放器：默认极低音量 -->
+<audio id="audio" preload="none"></audio>
+<div class="player" hidden="" id="player">
+<button aria-label="播放" class="player__disc" id="disc" type="button">
+<span aria-hidden="true" class="player__vinyl"></span>
+<span aria-hidden="true" class="player__label">
+<svg class="player__play" viewbox="0 0 24 24"><path d="M7 3.5v17l14-8.5Z"></path></svg>
+<svg class="player__pause" viewbox="0 0 24 24"><rect height="16" rx="1.2" width="5" x="5" y="4"></rect><rect height="16" rx="1.2" width="5" x="14" y="4"></rect></svg>
+</span>
+</button>
+<button aria-controls="player-panel" aria-expanded="false" aria-label="播放设置" class="player__wave" id="wave" type="button">
+<span></span><span></span><span></span><span></span>
+</button>
+<div class="player__panel" hidden="" id="player-panel">
+<div class="player__meta">
+<span class="player__title" id="track-title"></span>
+<span class="player__sub" id="track-sub"></span>
+</div>
+<button aria-label="下一首" class="player__next" id="next" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M5 3.5 17 12 5 20.5Zm13 0h2.5v17H18Z"></path></svg>
+</button>
+<div class="player__vol">
+<button aria-label="静音" aria-pressed="false" class="player__mute" id="mute" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24">
+<path d="M3 9v6h4l5 4V5L7 9Z" fill="currentColor"></path>
+<path class="player__sound" d="M15 9a4 4 0 0 1 0 6m2.5-8a7 7 0 0 1 0 10"></path>
+<path class="player__silent" d="m16 9 5 6m0-6-5 6"></path>
+</svg>
+</button>
+<input aria-label="音量" id="vol" max="100" min="0" step="1" type="range" value="8"/>
+<output aria-live="off" for="vol" id="volume-value">8%</output>
+</div>
+</div>
+</div>
+<script id="track-data" type="application/json">
+    [
+      {"src": "static/audio/unspoken-words.mp3", "title": "Unspoken Words", "sub": "紫罗兰永恒花园 OST"},
+      {"src": "static/audio/paganini-cantabile.mp3", "title": "Cantabile", "sub": "重返未来 1999 · Paganini"}
+    ]
+  </script>
 </body>
 </html>

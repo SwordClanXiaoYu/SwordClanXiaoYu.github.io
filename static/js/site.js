@@ -1,3 +1,11 @@
+/* FisH. — 交互
+   1) 入场遮罩
+   2) 滚动落物：标签胶囊与那张小图，一件件掉在白带上（可重复）
+   3) 头图视差
+   4) 播放器：折叠唱片 + 声波，靠近展开（跨页面不断播）
+   5) 终端卡：多语言代码，打字—删改—再打
+   6) 页面软导航（只换 #page，音频不中断）+ 淡入淡出
+*/
 (function () {
   "use strict";
 
@@ -8,8 +16,153 @@
   var titleScrambleStop = null;
   var titleScramblePlayed = false;
 
+  /* ================= 播放器（只初始化一次） ================= */
+  var audio = document.getElementById("audio");
+  var player = document.getElementById("player");
+  var titleEl = document.getElementById("track-title");
+  var subEl = document.getElementById("track-sub");
+  var discBtn = document.getElementById("disc");
+  var nextBtn = document.getElementById("next");
+  var volEl = document.getElementById("vol");
+  var muteBtn = document.getElementById("mute");
+  var volumeValue = document.getElementById("volume-value");
+  var waveBtn = document.getElementById("wave");
+  var playerPanel = document.getElementById("player-panel");
+  var dataEl = document.getElementById("track-data");
+
+  var tracks = [];
+  try {
+    tracks = JSON.parse(dataEl.textContent.trim());
+  } catch (e) {
+    tracks = [];
+  }
+
+  var trackIndex = 0;
+  var defaultVolume = Number(volEl ? volEl.value : 8) / 100;
+  var lastAudibleVolume = defaultVolume;
+  var fixedDeviceVolume = false;
+
+  function syncVolume() {
+    var muted = audio.muted || audio.volume === 0;
+    var percent = muted ? 0 : Math.round(audio.volume * 100);
+    volEl.value = String(percent);
+    volEl.style.setProperty("--fill", percent + "%");
+    volumeValue.textContent = fixedDeviceVolume && !muted ? "设备" : percent + "%";
+    muteBtn.setAttribute("aria-pressed", String(muted));
+    if (audio.volume > 0) lastAudibleVolume = audio.volume;
+  }
+
+  function setVolume(percent) {
+    var volume = percent / 100;
+    audio.volume = volume;
+    audio.muted = volume === 0;
+    syncVolume();
+  }
+
+  function loadTrack(i, autoplay) {
+    if (!audio || !tracks.length) return;
+    trackIndex = (i + tracks.length) % tracks.length;
+    var t = tracks[trackIndex];
+    audio.src = t.src;
+    if (titleEl) titleEl.textContent = t.title;
+    if (subEl) subEl.textContent = t.sub;
+    if (autoplay) playAudio();
+  }
+
+  function playAudio() {
+    if (!audio) return;
+    var p = audio.play();
+    if (p && p.catch) p.catch(syncState);
+  }
+
+  function syncState() {
+    if (!player) return;
+    var playing = !audio.paused && !audio.ended && !audio.error;
+    player.classList.toggle("is-playing", playing);
+    discBtn.setAttribute("aria-label", playing ? "暂停" : "播放");
+  }
+
+  if (audio && player && tracks.length) {
+    audio.volume = defaultVolume;
+    fixedDeviceVolume = Math.abs(audio.volume - defaultVolume) > 0.01;
+    if (fixedDeviceVolume) {
+      volEl.disabled = true;
+      volEl.title = "请使用设备音量键";
+    }
+    syncVolume();
+    loadTrack(0, false);
+
+    audio.addEventListener("play", syncState);
+    audio.addEventListener("pause", syncState);
+    audio.addEventListener("error", syncState);
+    audio.addEventListener("emptied", syncState);
+    audio.addEventListener("volumechange", syncVolume);
+    audio.addEventListener("ended", function () {
+      loadTrack(trackIndex + 1, true);
+    });
+
+    discBtn.addEventListener("click", function () {
+      if (audio.paused) playAudio();
+      else audio.pause();
+    });
+    nextBtn.addEventListener("click", function () {
+      loadTrack(trackIndex + 1, !audio.paused);
+    });
+    volEl.addEventListener("input", function () {
+      setVolume(Number(volEl.value));
+    });
+    muteBtn.addEventListener("click", function () {
+      var unmute = audio.muted || audio.volume === 0;
+      if (unmute && audio.volume === 0) audio.volume = lastAudibleVolume;
+      audio.muted = !unmute;
+      syncVolume();
+    });
+
+    var keepOpen = false;
+    var hovering = false;
+
+    function setPanelOpen(open) {
+      playerPanel.hidden = !open;
+      waveBtn.setAttribute("aria-expanded", String(open));
+    }
+
+    waveBtn.addEventListener("click", function () {
+      keepOpen = playerPanel.hidden;
+      setPanelOpen(keepOpen);
+    });
+    player.addEventListener("pointerenter", function (e) {
+      if (e.pointerType !== "mouse" || !window.matchMedia("(hover: hover)").matches) return;
+      hovering = true;
+      setPanelOpen(true);
+    });
+    player.addEventListener("pointerleave", function () {
+      hovering = false;
+      if (!keepOpen && !playerPanel.contains(document.activeElement)) setPanelOpen(false);
+    });
+    player.addEventListener("focusout", function (e) {
+      if (!keepOpen && !hovering && !player.contains(e.relatedTarget)) setPanelOpen(false);
+    });
+    player.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape" || playerPanel.hidden) return;
+      keepOpen = false;
+      waveBtn.focus();
+      setPanelOpen(false);
+    });
+    document.addEventListener("pointerdown", function (e) {
+      if (!player.contains(e.target) && !playerPanel.hidden) {
+        keepOpen = false;
+        setPanelOpen(false);
+      }
+    });
+  }
+
+  function showPlayer() {
+    if (player && tracks.length) player.hidden = false;
+  }
+
   /* ================= 每页都要重跑的部分 ================= */
   var photoEl = null;
+  var avatarEl = null;
   var lastY = 0;
   var typingGen = 0;
   var revealObserver = null;
@@ -23,11 +176,12 @@
 
     var alreadyIn = false;
     try {
-      alreadyIn = window.sessionStorage.getItem("notes-entered") === "1";
+      alreadyIn = window.sessionStorage.getItem("fish-entered") === "1";
     } catch (e) {}
 
     if (alreadyIn) {
       if (splash.parentNode) splash.parentNode.removeChild(splash);
+      showPlayer();
       if (titleScrambleStart) titleScrambleStart();
       return;
     }
@@ -42,8 +196,10 @@
           if (titleScrambleStart) titleScrambleStart();
         }, 700);
         try {
-          window.sessionStorage.setItem("notes-entered", "1");
+          window.sessionStorage.setItem("fish-entered", "1");
         } catch (e) {}
+        showPlayer();
+        if (audio && tracks.length && audio.paused) loadTrack(trackIndex, true);
       });
     }
   }
@@ -101,22 +257,22 @@
     {
       file: "main.cpp",
       a: '#include <iostream>\n\nint main() {\n  std::cout << "Hello world!" << std::endl;\n  return 0;\n}',
-      b: '#include <iostream>\n\nint main() {\n  std::cout << "Hello Notes!" << std::endl;\n  return 0;\n}'
+      b: '#include <iostream>\n\nint main() {\n  std::cout << "Hello FisH!" << std::endl;\n  return 0;\n}'
     },
     {
       file: "app.js",
-      a: 'const name = "Notes";\nconsole.log(`hi, ${name}`);',
-      b: 'const name = "Notes";\nconsole.log(`hi, ${name}`);\nconsole.log("and this blog is alive");'
+      a: 'const name = "FisH";\nconsole.log(`hi, ${name}`);',
+      b: 'const name = "FisH";\nconsole.log(`hi, ${name}`);\nconsole.log("and this blog is alive");'
     },
     {
       file: "notes.py",
       a: 'def hi(name):\n    return f"hi, {name}"\n\nprint(hi("world"))',
-      b: 'def hi(name):\n    return f"hi, {name}"\n\nprint(hi("Notes"))'
+      b: 'def hi(name):\n    return f"hi, {name}"\n\nprint(hi("FisH"))'
     },
     {
       file: "hello.c",
       a: '#include <stdio.h>\n\nint main(void) {\n  printf("hello, world\\n");\n  return 0;\n}',
-      b: '#include <stdio.h>\n\nint main(void) {\n  printf("hello, Notes\\n");\n  return 0;\n}'
+      b: '#include <stdio.h>\n\nint main(void) {\n  printf("hello, FisH\\n");\n  return 0;\n}'
     }
   ];
 
@@ -325,6 +481,8 @@
     var rand = function (min, max) { return min + Math.random() * (max - min); };
     var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
 
+    var pig = new Image();
+    pig.src = stage.dataset.stickerSrc;
 
     function resize() {
       var rect = stage.getBoundingClientRect();
@@ -363,11 +521,11 @@
       };
     }
 
-    function makeTile() {
+    function makePig() {
       var size = rand(42, 56);
       var radius = size * 0.52;
       return {
-        type: "tile",
+        type: "pig",
         width: size, height: size * 0.8, radius: radius,
         x: rand(radius + 14, state.width - radius - 14),
         y: -rand(60, 260),
@@ -378,9 +536,9 @@
 
     function prepareQueue() {
       var tags = labels.map(makeTag);
-      var tiles = [];
-      for (var i = 0; i < 5; i++) tiles.push(makeTile());
-      state.queue = tags.concat(tiles).sort(function () { return Math.random() - 0.5; });
+      var pigs = [];
+      for (var i = 0; i < 5; i++) pigs.push(makePig());
+      state.queue = tags.concat(pigs).sort(function () { return Math.random() - 0.5; });
     }
 
     function roundRect(x, y, w, h, r) {
@@ -419,13 +577,17 @@
       ctx.restore();
     }
 
-    function drawTile(b) {
+    function drawPig(b) {
       ctx.save();
       ctx.translate(b.x, b.y);
       ctx.rotate(b.angle);
-      ctx.fillStyle = "#ffd5df";
-      roundRect(-b.width / 2, -b.height / 2, b.width, b.height, 12);
-      ctx.fill();
+      if (pig.complete && pig.naturalWidth > 0) {
+        ctx.drawImage(pig, -b.width / 2, -b.height / 2, b.width, b.height);
+      } else {
+        ctx.fillStyle = "#ffd5df";
+        roundRect(-b.width / 2, -b.height / 2, b.width, b.height, 12);
+        ctx.fill();
+      }
       ctx.restore();
     }
 
@@ -500,7 +662,7 @@
       for (var i = 0; i < 3; i++) collide();
 
       state.bodies.forEach(function (b) {
-        if (b.type === "tag") drawCapsule(b); else drawTile(b);
+        if (b.type === "tag") drawCapsule(b); else drawPig(b);
       });
 
       /* 全部静止后停掉循环，堆留在画布上，不空转 */
@@ -608,8 +770,37 @@
   }
 
   /* ---- 页面初始化 ---- */
+  function initSearch() {
+    var form = document.querySelector(".post-filters");
+    if (!form) return;
+    var index = JSON.parse(document.getElementById("post-index").textContent);
+    var cards = Array.from(document.querySelectorAll("#blog a.entry-card"));
+    var clear = document.getElementById("clear-filter");
+    function apply() {
+      var q = form.elements.q.value.trim().toLowerCase();
+      var category = form.elements.category.value;
+      var count = 0;
+      cards.forEach(function(card) {
+        var text = (card.querySelector("h3, .post-card__title").textContent + " " +
+          card.querySelector(".post-feature__text, .post-card__excerpt").textContent + " " +
+          index[card.getAttribute("href")]).toLowerCase();
+        card.hidden = !!((category && category !== card.dataset.category) || !text.includes(q));
+        if (!card.hidden) count++;
+      });
+      document.querySelector("#blog .sec__aside").textContent = count + " 篇";
+      document.getElementById("empty-results").hidden = count > 0;
+      clear.hidden = !(q || category);
+    }
+    form.onsubmit = function(e) { e.preventDefault(); apply(); };
+    form.oninput = apply;
+    clear.onclick = function() { form.reset(); apply(); form.elements.q.focus(); };
+    apply();
+  }
+
   function initPage() {
+    initSearch();
     photoEl = document.querySelector("[data-parallax]");
+    avatarEl = document.querySelector(".avatar");
 
     lastY = window.scrollY;
 
@@ -849,7 +1040,7 @@
     start();
   }
 
-  /* ================= 软导航：只换 #page ================= */
+  /* ================= 软导航：只换 #page，音乐不断 ================= */
   function softNav(href, push) {
     var requested = new URL(href, window.location.href);
     var destination = requested;
@@ -930,5 +1121,6 @@
 
   /* 进站初始化 */
   initPage();
+  if (!document.getElementById("splash")) showPlayer();
   initSplash();
 })();

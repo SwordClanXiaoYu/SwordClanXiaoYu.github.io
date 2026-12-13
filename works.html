@@ -5,43 +5,43 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>作品 — Notes.</title>
-<link href="data:," rel="icon"/>
-<link href="style.css" rel="stylesheet"/>
+<title>作品 — FisH.</title>
+<link href="static/img/favicon.png" rel="icon"/>
+<link href="static/css/style.css" rel="stylesheet"/>
 <script>
     /* 同一次会话里已经进过站，就不再显示入场遮罩（避免翻页时闪一下） */
     document.documentElement.classList.add('js');
     try {
-      if (sessionStorage.getItem('notes-entered') === '1') {
+      if (sessionStorage.getItem('fish-entered') === '1') {
         document.documentElement.classList.add('has-entered');
       }
     } catch (e) {}
   </script>
 
 
-<script defer="" src="site.js"></script>
+<script defer="" src="static/js/site.js"></script>
 </head>
 <body class="">
 <!-- 背景层：三张插画轮换 + 高斯模糊 -->
 <div aria-hidden="true" class="backdrop">
-<div class="backdrop__img" style="background-image:var(--tone-sky)"></div>
-<div class="backdrop__img" style="background-image:var(--tone-rose)"></div>
-<div class="backdrop__img" style="background-image:var(--tone-mint)"></div>
+<div class="backdrop__img" style="background-image:url('static/img/bg/snowglobe.jpg')"></div>
+<div class="backdrop__img" style="background-image:url('static/img/bg/reading.jpg')"></div>
+<div class="backdrop__img" style="background-image:url('static/img/bg/lineart.jpg')"></div>
 </div>
 <div aria-hidden="true" class="backdrop-veil"></div>
 <div id="page">
 <header class="masthead masthead--short" id="top">
 <!-- 头图 -->
 <div class="masthead__deck">
-<div class="masthead__photo" data-parallax="" style="background-image:var(--tone-sky)"></div>
+<div class="masthead__photo" data-parallax="" style="background-image:url('static/img/bg/sky.jpg')"></div>
 <div aria-hidden="true" class="masthead__scrim"></div>
 <nav class="wrap masthead__nav">
-<a class="wordmark" href="index.html">Notes<span class="dot-accent">.</span></a>
+<a class="wordmark" href="index.html">FisH<span class="dot-accent">.</span></a>
 <div class="site-nav">
 <a href="index.html#blog">文章</a>
 <a href="about.html">关于我</a>
 <a href="works.html">作品</a>
-
+<a href="https://github.com/SwordClanXiaoYu/Python-Project3-BlogWeb" rel="noopener noreferrer" target="_blank">源码</a>
 </div>
 </nav>
 <!-- 底部云层：几层半透明波浪叠在图与正文之间 -->
@@ -60,20 +60,23 @@
 <!-- 头像骑在分割线正中 -->
 <div class="wrap masthead__body">
 <div class="identity">
-<a aria-label="回到首页" class="avatar" href="index.html" title="回到首页">
-<span aria-hidden="true" class="art" style="background-image:var(--tone-avatar)"></span>
+<a class="avatar" href="index.html" title="回到首页">
+<img alt="FisH 的头像" height="240" src="static/img/avatar.jpg" width="240"/>
 </a>
 <div class="identity__text">
-<p class="idname">Notes</p>
-<p class="idrole">静态演示</p>
+<p class="idname">FisH</p>
+<p class="idrole">
+<span aria-hidden="true" class="dots"><i></i><i></i><i></i><i></i></span>
+            广东 · 深圳
+          </p>
 </div>
 </div>
 <div class="hero hero--detail">
 <div class="hero__text">
 <h1 class="display">
-<span class="display__hit">作品集</span>
+<span class="display__hit">一条鱼的私藏</span>
 </h1>
-<p class="lede">从需求到实现，记录每个项目的关键步骤。</p>
+<p class="lede">几颗顺流捡来的小石子，和吐在角落里的小泡泡们。</p>
 </div>
 </div>
 </div>
@@ -88,15 +91,15 @@
 <div class="work">
 <span class="work__no">W.01</span>
 <div>
-<h3>文章管理</h3>
-<p class="home-copy">搜索文章、筛选分类，管理自己的文章。</p>
+<h3>个人博客</h3>
+<p class="home-copy">阿巴阿巴</p>
 </div>
 </div>
 <div class="work">
 <span class="work__no">W.02</span>
 <div>
-<h3>图片裁剪</h3>
-<p class="home-copy">预览构图，按页面所需的比例保存图片。</p>
+<h3>阿巴阿巴</h3>
+<p class="home-copy">阿巴阿巴</p>
 </div>
 </div>
 <div class="work">
@@ -116,21 +119,21 @@
 <div class="wrap">
 <div class="footer-top">
 <div class="footer-brand">
-<span class="footer-brand__mark">Notes<span>.</span></span>
-<p>静态展示版 · 示例文章</p>
+<span class="footer-brand__mark">FisH<span>.</span></span>
+<p>欢迎来到我的博客！</p>
 <dl aria-label="博客统计" class="footer-stats">
 <div>
 <dt>文章数</dt>
-<dd>2</dd>
+<dd>1</dd>
 </div>
 <div>
 <dt>正文字符</dt>
-<dd>466</dd>
+<dd>586</dd>
 </div>
 <div>
 <dt>最近发布</dt>
 <dd>
-<time datetime="2026-12-13">2026.12.13</time>
+<time datetime="2026-12-10">2026.12.10</time>
 </dd>
 </div>
 </dl>
@@ -147,20 +150,73 @@
 </ul>
 </div>
 <div class="footer-col">
-<h4>阅读</h4>
+<h4>外面</h4>
 <ul>
-<li><a href="index.html#blog">文章列表</a></li>
-<li><a href="index.html#works">项目预览</a></li>
+<li>
+<a href="https://github.com/SwordClanXiaoYu" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg>
+                  GitHub
+                </a>
+</li>
+<li>
+<a href="https://space.bilibili.com/413741576" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M17.813 4.653h.854c1.51.054 2.769.578 3.773 1.574 1.004.995 1.524 2.249 1.56 3.76v7.36c-.036 1.51-.556 2.769-1.56 3.773s-2.262 1.524-3.773 1.56H5.333c-1.51-.036-2.769-.556-3.773-1.56S.036 18.858 0 17.347v-7.36c.036-1.511.556-2.765 1.56-3.76 1.004-.996 2.262-1.52 3.773-1.574h.774l-1.174-1.12a1.234 1.234 0 0 1-.373-.906c0-.356.124-.658.373-.907l.027-.027c.267-.249.573-.373.92-.373.347 0 .653.124.92.373L9.653 4.44c.071.071.134.142.187.213h4.267a.836.836 0 0 1 .16-.213l2.853-2.747c.267-.249.573-.373.92-.373.347 0 .662.151.929.4.267.249.391.551.391.907 0 .355-.124.657-.373.906zM5.333 7.24c-.746.018-1.373.276-1.88.773-.506.498-.769 1.13-.786 1.894v7.52c.017.764.28 1.395.786 1.893.507.498 1.134.756 1.88.773h13.334c.746-.017 1.373-.275 1.88-.773.506-.498.769-1.129.786-1.893v-7.52c-.017-.765-.28-1.396-.786-1.894-.507-.497-1.134-.755-1.88-.773zM8 11.107c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c0-.373.129-.689.386-.947.258-.257.574-.386.947-.386zm8 0c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c.017-.391.15-.711.4-.96.249-.249.56-.373.933-.373Z"></path></svg>
+                  Bilibili
+                </a>
+</li>
+<li>
+<a href="about.html">关于我 ↗</a>
+</li>
 </ul>
 </div>
 </div>
 </div>
-<div class="footer-bottom">
-<span><span aria-hidden="true" class="dots"><i></i><i></i><i></i><i></i></span>© 2026 Notes</span>
-<span>Django · SQLite</span>
+<div class="credits"><span>部分前端代码与设计灵感参考 <a href="https://github.com/Yuimi-chaya/Yuimi-chaya.github.io" rel="noopener noreferrer" target="_blank">Yuimi-chaya ↗</a></span><span><a href="https://github.com/SwordClanXiaoYu/Python-Project3-BlogWeb" rel="noopener noreferrer" target="_blank">Django 源码 ↗</a> · <a href="https://github.com/SwordClanXiaoYu/SwordClanXiaoYu.github.io" rel="noopener noreferrer" target="_blank">本站仓库 ↗</a></span></div><div class="footer-bottom">
+<span><span aria-hidden="true" class="dots"><i></i><i></i><i></i><i></i></span>© 2026 FisH · 广东深圳</span>
+<span>Python 程序设计 · 项目三</span>
 </div>
 </div>
 </footer>
 </div>
+<!-- 播放器：默认极低音量 -->
+<audio id="audio" preload="none"></audio>
+<div class="player" hidden="" id="player">
+<button aria-label="播放" class="player__disc" id="disc" type="button">
+<span aria-hidden="true" class="player__vinyl"></span>
+<span aria-hidden="true" class="player__label">
+<svg class="player__play" viewbox="0 0 24 24"><path d="M7 3.5v17l14-8.5Z"></path></svg>
+<svg class="player__pause" viewbox="0 0 24 24"><rect height="16" rx="1.2" width="5" x="5" y="4"></rect><rect height="16" rx="1.2" width="5" x="14" y="4"></rect></svg>
+</span>
+</button>
+<button aria-controls="player-panel" aria-expanded="false" aria-label="播放设置" class="player__wave" id="wave" type="button">
+<span></span><span></span><span></span><span></span>
+</button>
+<div class="player__panel" hidden="" id="player-panel">
+<div class="player__meta">
+<span class="player__title" id="track-title"></span>
+<span class="player__sub" id="track-sub"></span>
+</div>
+<button aria-label="下一首" class="player__next" id="next" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M5 3.5 17 12 5 20.5Zm13 0h2.5v17H18Z"></path></svg>
+</button>
+<div class="player__vol">
+<button aria-label="静音" aria-pressed="false" class="player__mute" id="mute" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24">
+<path d="M3 9v6h4l5 4V5L7 9Z" fill="currentColor"></path>
+<path class="player__sound" d="M15 9a4 4 0 0 1 0 6m2.5-8a7 7 0 0 1 0 10"></path>
+<path class="player__silent" d="m16 9 5 6m0-6-5 6"></path>
+</svg>
+</button>
+<input aria-label="音量" id="vol" max="100" min="0" step="1" type="range" value="8"/>
+<output aria-live="off" for="vol" id="volume-value">8%</output>
+</div>
+</div>
+</div>
+<script id="track-data" type="application/json">
+    [
+      {"src": "static/audio/unspoken-words.mp3", "title": "Unspoken Words", "sub": "紫罗兰永恒花园 OST"},
+      {"src": "static/audio/paganini-cantabile.mp3", "title": "Cantabile", "sub": "重返未来 1999 · Paganini"}
+    ]
+  </script>
 </body>
 </html>
