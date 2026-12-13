@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>作品 — Notes.</title>
+<link href="data:," rel="icon"/>
+<link href="style.css" rel="stylesheet"/>
+<script>
+    /* 同一次会话里已经进过站，就不再显示入场遮罩（避免翻页时闪一下） */
+    document.documentElement.classList.add('js');
+    try {
+      if (sessionStorage.getItem('notes-entered') === '1') {
+        document.documentElement.classList.add('has-entered');
+      }
+    } catch (e) {}
+  </script>
+
+
+<script defer="" src="site.js"></script>
+</head>
+<body class="">
+<!-- 背景层：三张插画轮换 + 高斯模糊 -->
+<div aria-hidden="true" class="backdrop">
+<div class="backdrop__img" style="background-image:var(--tone-sky)"></div>
+<div class="backdrop__img" style="background-image:var(--tone-rose)"></div>
+<div class="backdrop__img" style="background-image:var(--tone-mint)"></div>
+</div>
+<div aria-hidden="true" class="backdrop-veil"></div>
+<div id="page">
+<header class="masthead masthead--short" id="top">
+<!-- 头图 -->
+<div class="masthead__deck">
+<div class="masthead__photo" data-parallax="" style="background-image:var(--tone-sky)"></div>
+<div aria-hidden="true" class="masthead__scrim"></div>
+<nav class="wrap masthead__nav">
+<a class="wordmark" href="index.html">Notes<span class="dot-accent">.</span></a>
+<div class="site-nav">
+<a href="index.html#blog">文章</a>
+<a href="about.html">关于我</a>
+<a href="works.html">作品</a>
+
+</div>
+</nav>
+<!-- 底部云层：几层半透明波浪叠在图与正文之间 -->
+<div aria-hidden="true" class="wave-divider">
+<svg preserveaspectratio="none" viewbox="0 0 1440 180">
+<path class="wave wave--back" d="M-90,60 C150,130 420,10 660,60 C900,110 1180,30 1530,70 L1530,180 L-90,180 Z"></path>
+<path class="wave wave--mid" d="M-90,90 C180,30 480,132 740,80 C1000,28 1290,112 1530,72 L1530,180 L-90,180 Z"></path>
+<path class="wave wave--front" d="M-90,116 C160,168 480,70 740,116 C1000,162 1260,80 1530,110 L1530,180 L-90,180 Z"></path>
+</svg>
+</div>
+<div aria-hidden="true" class="masthead__fade"></div>
+</div>
+<div aria-hidden="true" class="rule"></div>
+<!-- 白带：从分割线往下化到背景，避免硬切 -->
+<div aria-hidden="true" class="masthead-veil"></div>
+<!-- 头像骑在分割线正中 -->
+<div class="wrap masthead__body">
+<div class="identity">
+<a aria-label="回到首页" class="avatar" href="index.html" title="回到首页">
+<span aria-hidden="true" class="art" style="background-image:var(--tone-avatar)"></span>
+</a>
+<div class="identity__text">
+<p class="idname">Notes</p>
+<p class="idrole">静态演示</p>
+</div>
+</div>
+<div class="hero hero--detail">
+<div class="hero__text">
+<h1 class="display">
+<span class="display__hit">作品集</span>
+</h1>
+<p class="lede">从需求到实现，记录每个项目的关键步骤。</p>
+</div>
+</div>
+</div>
+</header>
+<main class="wrap">
+<section class="sec reveal">
+<div class="sec__head">
+<span class="sec__num">05</span>
+<h2>作品</h2>
+</div>
+<div class="work-list">
+<div class="work">
+<span class="work__no">W.01</span>
+<div>
+<h3>文章管理</h3>
+<p class="home-copy">搜索文章、筛选分类，管理自己的文章。</p>
+</div>
+</div>
+<div class="work">
+<span class="work__no">W.02</span>
+<div>
+<h3>图片裁剪</h3>
+<p class="home-copy">预览构图，按页面所需的比例保存图片。</p>
+</div>
+</div>
+<div class="work">
+<span class="work__no">W.03</span>
+<div>
+<h3>剧本</h3>
+<p>给动画和短片写脚本。写剧本最像写代码的地方是：结构不对，句子再漂亮也救不回来。</p>
+</div>
+</div>
+</div>
+<div class="article__foot">
+<a href="index.html">← 返回首页</a>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="footer-top">
+<div class="footer-brand">
+<span class="footer-brand__mark">Notes<span>.</span></span>
+<p>静态展示版 · 示例文章</p>
+<dl aria-label="博客统计" class="footer-stats">
+<div>
+<dt>文章数</dt>
+<dd>2</dd>
+</div>
+<div>
+<dt>正文字符</dt>
+<dd>466</dd>
+</div>
+<div>
+<dt>最近发布</dt>
+<dd>
+<time datetime="2026-12-13">2026.12.13</time>
+</dd>
+</div>
+</dl>
+</div>
+<div class="footer-cols">
+<div class="footer-col">
+<h4>站内</h4>
+<ul>
+<li><a href="index.html#top">首页</a></li>
+<li><a href="index.html#blog">文章</a></li>
+<li><a href="about.html">关于我</a></li>
+<li><a href="index.html#like">喜好</a></li>
+<li><a href="works.html">作品</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>阅读</h4>
+<ul>
+<li><a href="index.html#blog">文章列表</a></li>
+<li><a href="index.html#works">项目预览</a></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="footer-bottom">
+<span><span aria-hidden="true" class="dots"><i></i><i></i><i></i><i></i></span>© 2026 Notes</span>
+<span>Django · SQLite</span>
+</div>
+</div>
+</footer>
+</div>
+</body>
+</html>
