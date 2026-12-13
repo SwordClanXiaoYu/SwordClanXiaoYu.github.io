@@ -2527,11 +2527,46 @@ body.is-leaving .player { opacity: 0; }
   .hero { grid-template-columns: 1fr; gap: 28px; padding: 38px 0 34px; }
 }
 
+/* 长标题、链接和连续英文也应能在卡片内换行。 */
+.entry-card, .article, .home-copy, .like-feature, .carousel-card, .work, .work-preview__row {
+  overflow-wrap: anywhere;
+}
+.post-feature__meta, .post-card__meta, .article__meta { flex-wrap: wrap; row-gap: 4px; }
+.post-feature__meta time, .post-card__meta time, .article__meta time { white-space: nowrap; }
+
 @media (max-width: 760px) {
-  .comic-deck { margin: 30px 0 0; padding: 14px 12px 12px; }
-  .panels { grid-template-columns: 1fr; grid-template-rows: 140px; gap: 14px; }
-  .panel { height: 180px; }
-  .panel--tall { grid-row: auto; }
+  .comic-deck { margin: 24px 0 0; padding: 12px 0 10px; }
+  .panels {
+    grid-template-rows: repeat(2, 19vw);
+    gap: 14px;
+  }
+  .panel { min-width: 0; }
+  .panel__tag { left: 9px; bottom: 10px; }
+  .panel__num { font-size: 11px; padding: 0 6px; }
+  .panel__label { font-size: 12px; padding: 5px 8px; gap: 4px; }
+  .favs { padding-inline: clamp(12px, 4vw, 24px); }
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .hero > *, .like-feature, .work-preview__row > * { min-width: 0; }
+}
+@media (max-width: 560px) {
+  /* 首格沿用跨两行的布局，所有格子的高度由网格统一分配。 */
+  .panels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(3, 29vw);
+    gap: 12px;
+  }
+  .panel__tag { left: 8px; bottom: 9px; }
+  .panel__label { font-size: 11px; padding: 4px 6px; }
+  .panel__num { font-size: 10px; padding-inline: 5px; }
+  .panel__art { inset: 2px; }
+  .panel { filter: drop-shadow(3px 3px 0 #14161a); }
+}
+@media (hover: none) {
+  .panel:hover { transform: none; filter: drop-shadow(3px 3px 0 #14161a); }
+  .panel:hover .panel__art { transform: none; }
+}
+
+@media (max-width: 760px) {
   .me-grid { grid-template-columns: 1fr; }
   .post-feature { padding: 200px var(--entry-padding-end) 24px 22px; }
   .post-feature__thumb {
@@ -2543,7 +2578,7 @@ body.is-leaving .player { opacity: 0; }
     height: 170px;
     transform: rotate(-1deg);
   }
-  .carousel-card { flex-basis: 250px; }
+  .carousel-card { flex-basis: min(250px, 100%); }
   .carousel-card img { height: 170px; }
   .like-list { grid-template-columns: 1fr; gap: 22px; }
   .like-feature { padding: 180px 20px 20px; min-height: 0; }
@@ -2563,6 +2598,7 @@ body.is-leaving .player { opacity: 0; }
   .wrap { padding: 0 18px; }
   .masthead--tall { --deck-h: clamp(240px, 38vh, 340px); }
   .site-nav { column-gap: 12px; font-size: 12.5px; }
+  .site-nav > * { white-space: nowrap; }
   .avatar { width: 96px; height: 96px; }
   .identity { margin: -48px 0 0 calc(33.333% - 48px); gap: 16px; }
   .identity__text { padding-top: 54px; }
@@ -2576,7 +2612,7 @@ body.is-leaving .player { opacity: 0; }
   .card.entry-card { padding-block: 20px; padding-inline-start: 20px; }
   .work { grid-template-columns: 1fr; gap: 8px; }
   .work-preview__row { grid-template-columns: 38px minmax(0, 1fr); gap: 10px; }
-  .player { left: 12px; bottom: 12px; gap: 8px; padding: 6px 11px 6px 6px; }
+  .player { --player-panel-width: min(206px, calc(100vw - 138px)); left: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); gap: 8px; padding: 6px 11px 6px 6px; }
   .player__disc { width: 44px; height: 44px; }
   .player__label { width: 30px; height: 30px; }
   .footer-cols { gap: 32px; }
