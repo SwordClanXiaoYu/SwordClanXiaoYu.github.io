@@ -2257,16 +2257,22 @@ main.wrap,
 
 .footer-bottom {
   display: flex;
+  justify-content: flex-end;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
   flex-wrap: wrap;
-  padding-top: 22px;
-  font-size: 12.5px;
-  color: var(--gray-light);
+  gap: 8px;
+  padding-top: 20px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--gray);
 }
 
-.footer-bottom .dots { margin-right: 8px; }
+.footer-bottom a { color: var(--link); }
+.footer-bottom a:hover { text-decoration: underline; }
+
+@media (max-width: 640px) {
+  .footer-bottom { padding-bottom: 56px; }
+}
 
 /* ---------- 播放器：折叠唱片 + 声波 ---------- */
 .player {
@@ -2583,8 +2589,5 @@ body.is-leaving .player { opacity: 0; }
   .term__caret { animation: none; }
 }
 
-.credits {display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 24px;padding-top:20px;color:var(--gray);font-size:13px;line-height:1.7}
-.credits a {color:var(--link)}
-.credits a:hover {text-decoration:underline}
 #blog [hidden]{display:none!important}
 #clear-filter {margin:0 0 14px}
