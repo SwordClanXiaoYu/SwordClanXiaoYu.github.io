@@ -470,7 +470,6 @@
       queue: [],
       width: 1,
       height: 1,
-      dpr: 1,
       raf: 0,
       lastTime: 0,
       nextDrop: 0,
@@ -486,14 +485,33 @@
 
     function resize() {
       var rect = stage.getBoundingClientRect();
-      state.dpr = Math.min(window.devicePixelRatio || 1, 2);
-      state.width = Math.max(1, Math.floor(rect.width));
-      state.height = Math.max(1, Math.floor(rect.height));
-      canvas.width = Math.floor(state.width * state.dpr);
-      canvas.height = Math.floor(state.height * state.dpr);
-      canvas.style.width = state.width + "px";
-      canvas.style.height = state.height + "px";
-      ctx.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
+      var width = Math.max(1, Math.floor(rect.width));
+      var height = Math.max(1, Math.floor(rect.height));
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      // 手机横屏也按短边缩放。绘制和碰撞使用同一坐标系，画布仍按屏幕分辨率渲染。
+      var edge = window.matchMedia("(pointer: coarse)").matches
+        ? Math.min(width, window.innerHeight) : width;
+      var scale = clamp(0.7 + (edge - 390) / 1100, 0.7, 1);
+      var oldWidth = state.width;
+      var oldHeight = state.height;
+      state.width = width / scale;
+      state.height = height / scale;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      canvas.style.width = width + "px";
+      canvas.style.height = height + "px";
+      ctx.setTransform(dpr * scale, 0, 0, dpr * scale, 0, 0);
+
+      // 保留已落下和等待中的元素，旋转屏幕后继续原来的动画。
+      state.bodies.concat(state.queue).forEach(function (b) {
+        b.x *= state.width / oldWidth;
+        if (b.y > 0) b.y *= state.height / oldHeight;
+      });
+      if (state.bodies.length && !state.raf) {
+        state.calmFrames = 0;
+        state.lastTime = performance.now();
+        state.raf = window.requestAnimationFrame(tick);
+      }
     }
 
     function tagFont() {
